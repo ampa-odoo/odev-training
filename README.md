@@ -21,7 +21,8 @@ git init -b main
 git add .
 git commit -m "Odev training slides"
 gh repo create odev-training --public --source . --push
-gh api -X POST repos/{owner}/odev-training/pages -f "source[branch]=main" -f "source[path]=/"
+echo '{"build_type":"legacy","source":{"branch":"main","path":"/"}}' | \
+  gh api -X POST repos/{owner}/odev-training/pages --input -
 ```
 
 The site is then served at `https://<user>.github.io/odev-training/`. Every push to `main` republishes it.
